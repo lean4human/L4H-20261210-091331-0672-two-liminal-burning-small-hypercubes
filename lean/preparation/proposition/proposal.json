@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The vertices of $Q_n$ are the subsets of $[n]=\\{1,\\ldots,n\\}$. Two vertices $A$ and $B$ are adjacent exactly when $|A\\triangle B|=1$.",
+      "id": "cube-and-adjacency",
+      "lean_fragment": "burned ∪ burned.biUnion (fun a => (univ : Finset (Fin n)).image fun i => a ∆ {i})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Initially every vertex is unburned and unrevealed.",
+      "id": "initial-state",
+      "lean_fragment": "sInf {rounds : ℕ | wins k rounds (∅ : Finset (Vertex n)) ∅}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At the start of each round fire spreads simultaneously from vertices already burned to all their neighbors. If every vertex has burned after this spread, play stops and the round counts.",
+      "id": "propagation-and-stopping",
+      "lean_fragment": "spread burned = univ ∨\n        ∀ menu, legalMenu k burned revealed menu →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Otherwise the Saboteur reveals exactly two unburned, previously unrevealed vertices, or all such vertices if fewer than two remain.",
+      "id": "legal-reveal",
+      "lean_fragment": "menu ⊆ fresh burned revealed ∧ menu.card = min k (fresh burned revealed).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Arsonist then ignites one unburned vertex from all vertices revealed so far, including the current reveal. Burned vertices stay burned, and revealed vertices stay revealed.",
+      "id": "persistent-ignition",
+      "lean_fragment": "(revealed ∪ menu) \\ spread burned\n\n/-- The Arsonist can finish within the specified number of rounds. -/",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $b_2^{\\mathrm{pers}}(Q_n)$ for the least number of rounds in which the Arsonist can guarantee that every vertex burns against every legal play by the Saboteur.",
+      "id": "adaptive-optimal-play",
+      "lean_fragment": "∀ menu, legalMenu k burned revealed menu →\n          ∃ a ∈ eligible burned revealed menu,\n            CubeLiminalBurning.wins k rounds (insert a (spread burned)) (revealed ∪ menu)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $b_2^{\\mathrm{pers}}(Q_n)=n$ for every integer $n$ with $2\\le n\\le 6$.",
+      "id": "exact-value",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → n ≤ 6 → CubeLiminalBurning.burningTime 2 n = n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2910120ab51c768c045b2c5be7db04225d44d8b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the exact least winning horizon for every dimension in scope, using alternating legal reveals and eligible replies from two empty initial state sets.",
+      "credit": "Bonato, Marbach, Marcoux and Mishura pose the general problem. The paper implies the cases of dimensions two and three using its monotonicity, Theorem 3 and the formula attributed to Alon in Theorem 8. TrureTuring specifies persistent eligibility and registers burning_time_eq for the full interval at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Section 6 asks for the liminal burning numbers of hypercubes and tighter bounds. This entry fixes capacity two, dimensions two through six, and persistent ignition eligibility.",
+      "statement": "In the 2-liminal burning game on the hypercube $Q_n$ with persistent ignition eligibility, write $b_2^{\\mathrm{pers}}(Q_n)$ for the least number of rounds in which the Arsonist can guarantee that every vertex burns against every legal play by the Saboteur. Prove that $b_2^{\\mathrm{pers}}(Q_n)=n$ for every integer $n$ with $2\\le n\\le 6$.",
+      "title": "Two-liminal burning of hypercubes in dimensions 2–6 with persistent ignition eligibility"
+    },
+    "zh": {
+      "contribution": "Lean 命题从两个空集出发，以逐轮合法揭示和合资格的应对定义必胜轮数，并给出区间内每个维数的最小值。",
+      "credit": "Bonato、Marbach、Marcoux 和 Mishura 提出一般问题。原文的单调性、定理 3 与定理 8 所引 Alon 的公式共同给出二、三维的值。TrureTuring 固定持续点火资格，并在提交 1161e97e2525bf5f234321685d4420c8c52f30a4 登记完整区间的声明 burning_time_eq。",
+      "motivation": "原论文第 6 节提出求超立方体的临界燃烧数并改进其界。本题固定容量为二、维数为二至六，并采用持续点火资格。",
+      "statement": "在超立方体 $Q_n$ 上进行采用持续点火资格的 2-临界燃烧游戏。记 $b_2^{\\mathrm{pers}}(Q_n)$ 为点火者面对阻挠者的任意合法行动都能保证烧遍所有顶点所需的最少轮数。证明对每个满足 $2\\le n\\le 6$ 的整数 $n$，都有 $b_2^{\\mathrm{pers}}(Q_n)=n$。",
+      "title": "2 至 6 维超立方体的 2-临界燃烧数（持续点火资格）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091331-0672-two-liminal-burning-small-hypercubes",
+  "review_scope": {
+    "boundary_cases": "Dimensions two and six are included. Horizon zero checks coverage. A completed spread counts as a round, and zero or one fresh vertices give a menu of that size.",
+    "correspondence": {
+      "conclusion": "The Arsonist can guarantee coverage within n rounds for every legal Saboteur play, and n is the least such horizon.",
+      "correspondence": "The universal legal menu and existential response in wins encode the players’ choices. The least natural winning horizon in burningTime is identified with n.",
+      "definitions": "The finite subset graph uses one-coordinate edges. A round propagates first, then introduces a legal fresh menu and an ignition chosen from accumulated unburned reveals.",
+      "hypotheses": "The dimension is between two and six inclusive. Capacity is two and the revealed and burned sets both start empty.",
+      "reviewer": "site-review-i1MXlHUn-GJJpZqGk5UsBrTAzKEBa2r_1oIpUGkryxY",
+      "scope": "Page 2 describes the current menu. Page 8 uses earlier reveals, and the archive expressly specifies persistent eligibility. Theorem 5 treats n at least seven.",
+      "source_statement": "The frozen README specializes the hypercube question in section 6, page 26, of arXiv:2505.10727v1 using the scope and persistent ignition convention specified in the fixed TrureTuring archive."
+    },
+    "dependencies": "The target uses Mathlib and its local game definitions. The paper supplies the graph, timing and game context, and the fixed archive supplies the scoped convention and proof citation.",
+    "domains": "Vertices are finite subsets of Fin n, and revealed, burned and menu sets are finite sets of vertices. Horizons and admissible dimensions are natural numbers.",
+    "nonvacuity": "A finite fresh set admits a menu of the prescribed size. An unfinished board has an eligible vertex in a nonempty menu or in the previous reveals if fresh is empty. Each continued round strictly enlarges the burned set, so a finite winning horizon exists.",
+    "preparer": "site-publication-d2910120ab51c768c045b2c5be7db04225d44d8b",
+    "reviewer": "site-review-i1MXlHUn-GJJpZqGk5UsBrTAzKEBa2r_1oIpUGkryxY",
+    "source_sha256": "7f711b1182fdec511b99a9879f5e99ff1df4dac91a02a1de523627ea15f5f6ae",
+    "target_digest": "bcda3d461df653f3761d1d0ca0ab88be55fa5c155e3c9609f91aa2a11f2f5ace"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anthony Bonato",
+      "Trent G. Marbach",
+      "John Marcoux",
+      "Teddy Mishura"
+    ],
+    "locator": "§6, p. 26, opening paragraph on determining and bounding the liminal burning numbers of hypercubes. This entry takes the case k = 2 in dimensions 2–6 under persistent ignition eligibility. Theorem 5 on p. 6 treats dimensions n ≥ 7.",
+    "path": "README.md",
+    "prior_credit": "Bonato, Marbach, Marcoux, and Mishura ask for the values for hypercubes in §6 and state the value for k = 2 and n ≥ 7 in Theorem 5. The rules paragraph on p. 2 refers to the current reveal. The arguments for Theorems 10 and 11 on p. 8 use earlier reveals. TrureTuring specifies the persistent ignition convention for the small-dimensional case and proves the exact value throughout dimensions 2–6 in the cited fixed Lean declaration.",
+    "revision": "d2910120ab51c768c045b2c5be7db04225d44d8b",
+    "sha256": "7f711b1182fdec511b99a9879f5e99ff1df4dac91a02a1de523627ea15f5f6ae"
+  },
+  "source_digest": "7f711b1182fdec511b99a9879f5e99ff1df4dac91a02a1de523627ea15f5f6ae",
+  "sources": {
+    "README.md": {
+      "sha256": "7f711b1182fdec511b99a9879f5e99ff1df4dac91a02a1de523627ea15f5f6ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.SymmDiff\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Order.Lattice.Nat\n\nopen Finset\nopen scoped symmDiff\n\nabbrev CubeLiminalBurning.Vertex (n : ℕ) := Finset (Fin n)\n\n/-- Fire persists and spreads simultaneously across one edge from each burned vertex. -/\ndef CubeLiminalBurning.spread {n : ℕ} (burned : Finset (CubeLiminalBurning.Vertex n)) :\n    Finset (CubeLiminalBurning.Vertex n) :=\n  burned ∪ burned.biUnion (fun a => (univ : Finset (Fin n)).image fun i => a ∆ {i})\n\nopen CubeLiminalBurning\n\n/-- The vertices available for a fresh reveal after propagation. -/\ndef CubeLiminalBurning.fresh {n : ℕ} (burned revealed : Finset (Vertex n)) :\n    Finset (Vertex n) :=\n  univ \\ (spread burned ∪ revealed)\n\n/-- Reveal exactly the capacity, or all fresh vertices if fewer remain. -/\ndef CubeLiminalBurning.legalMenu {n : ℕ} (k : ℕ)\n    (burned revealed menu : Finset (Vertex n)) : Prop :=\n  menu ⊆ fresh burned revealed ∧ menu.card = min k (fresh burned revealed).card\n\n/-- An unburned vertex is eligible if it has been revealed in any round so far. -/\ndef CubeLiminalBurning.eligible {n : ℕ} (burned revealed menu : Finset (Vertex n)) :\n    Finset (Vertex n) :=\n  (revealed ∪ menu) \\ spread burned\n\n/-- The Arsonist can finish within the specified number of rounds. -/\ndef CubeLiminalBurning.wins {n : ℕ} (k : ℕ) : ℕ → Finset (Vertex n) → Finset (Vertex n) → Prop\n  | 0, burned, _ => burned = univ\n  | rounds + 1, burned, revealed =>\n      spread burned = univ ∨\n        ∀ menu, legalMenu k burned revealed menu →\n          ∃ a ∈ eligible burned revealed menu,\n            CubeLiminalBurning.wins k rounds (insert a (spread burned)) (revealed ∪ menu)\n\n/-- Both the burned and revealed sets are empty initially. -/\nnoncomputable def CubeLiminalBurning.burningTime (k n : ℕ) : ℕ :=\n  sInf {rounds : ℕ | wins k rounds (∅ : Finset (Vertex n)) ∅}\n\n/-- The exact two-liminal burning number with persistent ignition eligibility. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → n ≤ 6 → CubeLiminalBurning.burningTime 2 n = n\n",
+    "state": "preparing",
+    "target_digest": "bcda3d461df653f3761d1d0ca0ab88be55fa5c155e3c9609f91aa2a11f2f5ace"
+  },
+  "target_id": "proposition"
+}
