@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091331-0672-two-liminal-burning-small-hypercubes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the 2-liminal burning game on the hypercube $Q_n$ with persistent ignition eligibility, write $b_2^{\\mathrm{pers}}(Q_n)$ for the least number of rounds in which the Arsonist can guarantee that every vertex burns against every legal play by the Saboteur. Prove that $b_2^{\\mathrm{pers}}(Q_n)=n$ for every integer $n$ with $2\\le n\\le 6$.",
+          "title": "Two-liminal burning of hypercubes in dimensions 2–6 with persistent ignition eligibility",
+          "value": "The exact values fill the small-dimensional range preceding the threshold $n\\ge 7$ in Theorem 5."
+        },
+        "zh": {
+          "statement": "在超立方体 $Q_n$ 上进行采用持续点火资格的 2-临界燃烧游戏。记 $b_2^{\\mathrm{pers}}(Q_n)$ 为点火者面对阻挠者的任意合法行动都能保证烧遍所有顶点所需的最少轮数。证明对每个满足 $2\\le n\\le 6$ 的整数 $n$，都有 $b_2^{\\mathrm{pers}}(Q_n)=n$。",
+          "title": "2 至 6 维超立方体的 2-临界燃烧数（持续点火资格）",
+          "value": "这些精确值补齐了原文定理 5 所取门槛 $n\\ge 7$ 之前的低维情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anthony Bonato",
+          "Trent G. Marbach",
+          "John Marcoux",
+          "Teddy Mishura"
+        ],
+        "locator": "§6, p. 26, opening paragraph on determining and bounding the liminal burning numbers of hypercubes. This entry takes the case k = 2 in dimensions 2–6 under persistent ignition eligibility. Theorem 5 on p. 6 treats dimensions n ≥ 7.",
+        "path": "README.md",
+        "prior_credit": "Bonato, Marbach, Marcoux, and Mishura ask for the values for hypercubes in §6 and state the value for k = 2 and n ≥ 7 in Theorem 5. The rules paragraph on p. 2 refers to the current reveal. The arguments for Theorems 10 and 11 on p. 8 use earlier reveals. TrureTuring specifies the persistent ignition convention for the small-dimensional case and proves the exact value throughout dimensions 2–6 in the cited fixed Lean declaration.",
+        "revision": "d2910120ab51c768c045b2c5be7db04225d44d8b",
+        "sha256": "7f711b1182fdec511b99a9879f5e99ff1df4dac91a02a1de523627ea15f5f6ae"
+      },
+      "state": "preparing",
+      "target_digest": "bcda3d461df653f3761d1d0ca0ab88be55fa5c155e3c9609f91aa2a11f2f5ace"
+    }
+  }
 }
