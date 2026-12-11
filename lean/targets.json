@@ -24,6 +24,30 @@
           "value": "这些精确值补齐了原文定理 5 所取门槛 $n\\ge 7$ 之前的低维情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimensions two and six are included. Horizon zero checks coverage. A completed spread counts as a round, and zero or one fresh vertices give a menu of that size.",
+        "correspondence": {
+          "conclusion": "The Arsonist can guarantee coverage within n rounds for every legal Saboteur play, and n is the least such horizon.",
+          "correspondence": "The universal legal menu and existential response in wins encode the players’ choices. The least natural winning horizon in burningTime is identified with n.",
+          "definitions": "The finite subset graph uses one-coordinate edges. A round propagates first, then introduces a legal fresh menu and an ignition chosen from accumulated unburned reveals.",
+          "hypotheses": "The dimension is between two and six inclusive. Capacity is two and the revealed and burned sets both start empty.",
+          "reviewer": "site-review-i1MXlHUn-GJJpZqGk5UsBrTAzKEBa2r_1oIpUGkryxY",
+          "scope": "Page 2 describes the current menu. Page 8 uses earlier reveals, and the archive expressly specifies persistent eligibility. Theorem 5 treats n at least seven.",
+          "source_statement": "The frozen README specializes the hypercube question in section 6, page 26, of arXiv:2505.10727v1 using the scope and persistent ignition convention specified in the fixed TrureTuring archive."
+        },
+        "dependencies": "The target uses Mathlib and its local game definitions. The paper supplies the graph, timing and game context, and the fixed archive supplies the scoped convention and proof citation.",
+        "domains": "Vertices are finite subsets of Fin n, and revealed, burned and menu sets are finite sets of vertices. Horizons and admissible dimensions are natural numbers.",
+        "evidence": {
+          "audit_sha256": "42bfad90b73eedc7432a52097c1af37136c468d0966659d0c70d20cad081c729",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f61f197d8a17c2e741d331dc1df488a00d5ab73ea619bd2a3e7e180d3ba7e7ba"
+        },
+        "nonvacuity": "A finite fresh set admits a menu of the prescribed size. An unfinished board has an eligible vertex in a nonempty menu or in the previous reveals if fresh is empty. Each continued round strictly enlarges the burned set, so a finite winning horizon exists.",
+        "preparer": "site-publication-d2910120ab51c768c045b2c5be7db04225d44d8b",
+        "reviewer": "site-review-i1MXlHUn-GJJpZqGk5UsBrTAzKEBa2r_1oIpUGkryxY",
+        "source_sha256": "7f711b1182fdec511b99a9879f5e99ff1df4dac91a02a1de523627ea15f5f6ae",
+        "target_digest": "bcda3d461df653f3761d1d0ca0ab88be55fa5c155e3c9609f91aa2a11f2f5ace"
+      },
       "source": {
         "authors": [
           "Anthony Bonato",
@@ -37,7 +61,7 @@
         "revision": "d2910120ab51c768c045b2c5be7db04225d44d8b",
         "sha256": "7f711b1182fdec511b99a9879f5e99ff1df4dac91a02a1de523627ea15f5f6ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bcda3d461df653f3761d1d0ca0ab88be55fa5c155e3c9609f91aa2a11f2f5ace"
     }
   }

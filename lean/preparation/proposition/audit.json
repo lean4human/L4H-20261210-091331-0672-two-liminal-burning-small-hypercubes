@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A flip removes a present coordinate and inserts an absent coordinate.",
+      "clause": "cube-and-adjacency",
+      "conclusion": "Flipping a singleton coordinate is equivalent to a symmetric difference of cardinality one.",
+      "definitions": "Vertex n is Finset (Fin n), corresponding to subsets of [n] under the coordinate relabeling i ↦ i+1.",
+      "dependencies": "Mathlib supplies the finite powerset universe and symmetric difference.",
+      "hypotheses": "Both graph vertices are subsets of the same finite coordinate set.",
+      "nonvacuity": "There is an empty subset vertex and there are singleton vertices in every allowed dimension.",
+      "quantifiers": "For each burned vertex, propagation ranges over every coordinate in Fin n.",
+      "scope_and_credit": "The graph is defined on page 4 immediately before section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At horizon zero the initial burned set fails the full coverage test.",
+      "clause": "initial-state",
+      "conclusion": "No vertex belongs to either state set initially.",
+      "definitions": "The first empty finite set records burned vertices and the second records revealed vertices.",
+      "dependencies": "The burningTime definition feeds both empty sets to wins.",
+      "hypotheses": "The empty start requires no condition on the history before the first round.",
+      "nonvacuity": "The empty coordinate subset gives a vertex even before any ignition occurs.",
+      "quantifiers": "Every tested natural horizon uses a common initial state with two empty sets.",
+      "scope_and_credit": "Page 2 explicitly starts every vertex unburned and unrevealed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Horizon zero checks whether the burned set is univ without any spread.",
+      "clause": "propagation-and-stopping",
+      "conclusion": "Full coverage after spread satisfies the current-round disjunct without a reveal or ignition.",
+      "definitions": "Spread is a one-edge expansion from the old burned set and retains every previously burned vertex.",
+      "dependencies": "The successor case of wins uses local spread and the finite cube universe.",
+      "hypotheses": "The spread test occurs in a positive-horizon round with at least one round available.",
+      "nonvacuity": "The first ignition propagates the next round and a completed board remains complete.",
+      "quantifiers": "Every successor horizon checks the common spread before considering any legal menu.",
+      "scope_and_credit": "Page 5, Theorem 3 proof, states when a new source can first propagate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One fresh vertex forces a singleton and zero forces the empty menu.",
+      "clause": "legal-reveal",
+      "conclusion": "The legal menu is a subset of fresh of size the smaller of capacity and fresh cardinality.",
+      "definitions": "Fresh is the complement of the post-spread burned set and the old revealed set.",
+      "dependencies": "LegalMenu uses the local fresh definition, finite subset and natural minimum.",
+      "hypotheses": "Capacity is two and this branch applies when propagation leaves an unburned vertex.",
+      "nonvacuity": "Any finite set has a subset of each cardinality up to its size, so legal menus exist.",
+      "quantifiers": "The universal menu ranges over the finite subsets meeting both tests of legalMenu.",
+      "scope_and_credit": "Page 2 supplies the number of vertices to reveal, including the case of fewer available vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty legal menu on an unfinished board leaves a previously revealed unburned vertex eligible.",
+      "clause": "persistent-ignition",
+      "conclusion": "The state update inserts the ignition in the propagated burned set and retains all reveals.",
+      "definitions": "Eligible includes old and current reveals that are still unburned after propagation.",
+      "dependencies": "The local eligible, spread and wins definitions give the eligible pool and state update.",
+      "hypotheses": "The ignition is made after a legal reveal in a round whose spread leaves a vertex unburned.",
+      "nonvacuity": "A nonempty fresh set gives a nonempty menu. If fresh is empty, all remaining unburned vertices were revealed earlier.",
+      "quantifiers": "For each legal menu the Arsonist chooses a single vertex from the eligible set.",
+      "scope_and_credit": "Page 2 describes the current menu and page 8 uses earlier reveals. The fixed archive adopts persistent eligibility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Full coverage after the final ignition satisfies the zero-horizon check and remains covered for longer horizons.",
+      "clause": "adaptive-optimal-play",
+      "conclusion": "A successful horizon permits a winning continuation after an eligible reply to each legal menu when spread is unfinished.",
+      "definitions": "The recursive winning predicate uses terminal coverage at zero and allows earlier success after propagation.",
+      "dependencies": "BurningTime applies the natural infimum to the set of winning horizons from the empty state.",
+      "hypotheses": "Every horizon is counted from the initial state with capacity two and persistent eligibility.",
+      "nonvacuity": "Each continued round strictly increases the burned set of a finite universe, giving a finite winning horizon.",
+      "quantifiers": "At each step the Arsonist reply follows the universally quantified legal menu, and can depend on the history.",
+      "scope_and_credit": "Page 2 gives the Saboteur’s maximizing and the Arsonist’s minimizing objectives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints two and six are included. Theorem 5 starts at seven and gives n minus one there.",
+      "clause": "exact-value",
+      "conclusion": "The equality establishes attainment at n and rules out every smaller horizon.",
+      "definitions": "The value is the least winning horizon for the capacity-two persistent eligibility game.",
+      "dependencies": "The frozen equality uses local burningTime. The archive records the corresponding upstream burning_time_eq.",
+      "hypotheses": "Integers in the stated positive interval correspond to the Lean natural dimensions one to one.",
+      "nonvacuity": "The five allowed dimensions each yield a finite cube with a nonempty set of winning horizons.",
+      "quantifiers": "The universal quantifier covers every dimension satisfying both inclusive bounds.",
+      "scope_and_credit": "Section 6 poses the general hypercube problem. The paper implies dimensions two and three, and the TrureTuring record spans the full frozen interval.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f61f197d8a17c2e741d331dc1df488a00d5ab73ea619bd2a3e7e180d3ba7e7ba",
+  "repository": "lean4human/L4H-20261210-091331-0672-two-liminal-burning-small-hypercubes",
+  "reviewer_operation": "site-review-i1MXlHUn-GJJpZqGk5UsBrTAzKEBa2r_1oIpUGkryxY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen anchors cover the subset cube and adjacency, empty start, propagation and termination, legal menus, persistent eligibility, alternating optimal choices, and the exact value in each admissible dimension. English accepted fields match the frozen manuscript and Chinese fields express the same obligations. The paper asks the general question and the fixed archive specifies this persistent-eligibility specialization.",
+  "source_digest": "7f711b1182fdec511b99a9879f5e99ff1df4dac91a02a1de523627ea15f5f6ae",
+  "target_id": "proposition"
+}
